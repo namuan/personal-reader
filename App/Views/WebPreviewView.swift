@@ -63,7 +63,9 @@ private struct SafariPreviewController: UIViewControllerRepresentable {
   func updateUIViewController(_ uiViewController: SFSafariViewController, context: Context) {}
 
   @MainActor
-  final class Coordinator: NSObject, @preconcurrency SFSafariViewControllerDelegate, UIGestureRecognizerDelegate {
+  final class Coordinator: NSObject, @preconcurrency SFSafariViewControllerDelegate,
+    UIGestureRecognizerDelegate
+  {
     private let onFinish: () -> Void
 
     init(onFinish: @escaping () -> Void) {
